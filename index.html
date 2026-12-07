@@ -188,7 +188,7 @@ function lock(on){document.documentElement.classList[on?'add':'remove']('lock')}
 function openSheet(m,u,sh){
   cur=m;$('mt').textContent='Machine '+m;showOps();
   var r=u?rows.filter(function(x){return x.u===u})[0]:null;
-  if(!r&&sh){var x=opsOf(m).filter(function(y){return y.sh===sh});r=x.length===1?x[0]:{sh:sh}}
+  if(!r&&sh)r={sh:sh}; /* always a blank form; editing is only via the Edit button */
   fill(r);
   $('err').textContent='';$('err').className='err';$('ov').classList.add('show');lock(true);
 }
