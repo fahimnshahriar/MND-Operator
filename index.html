@@ -43,6 +43,8 @@ main{padding:12px 14px 40px;max-width:1100px;margin:auto}
 .sb{flex:1;min-width:0;border:2px solid var(--line);border-radius:8px;padding:3px 2px;text-align:center;background:var(--bg);color:var(--mut);font-size:10px;line-height:1.2;min-height:56px;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow:hidden}
 .sb b{font-size:16px;color:var(--ink);margin-bottom:2px}.sb i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .s2 .sb{min-height:80px}.sb i.e{opacity:.55}
+.sb i.x{color:#ffd54a;font-weight:800}.sb.w{border-color:var(--bad);color:var(--bad)}.sb.w i.x{color:var(--bad)}
+.chips{display:flex;gap:8px;margin-top:10px}.chips button{flex:1;padding:10px 6px;border-radius:10px;border:1px solid var(--bad);background:var(--card);color:var(--bad);font-weight:700;font-size:13px}
 .sb.f{border-color:var(--acc);background:var(--acc);color:#fff}.sb.f b{color:#fff}
 input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
@@ -83,6 +85,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
   <h3 id="ft">Add operator</h3>
   <div class="pair"><div><label>Shift</label><select id="f_sh"><option value=""></option><option>A</option><option>B</option><option>C</option></select></div>
   <div><label>Designation</label><input id="f_de" list="dl_de" autocomplete="off" placeholder="OP / AOP …"></div></div>
+  <div class="chips"><button type="button" id="sh_op">Operator Short</button><button type="button" id="sh_as">Asst. Operator Short</button></div>
   <label>Name</label><input id="f_nm" autocomplete="off">
   <label>ID number</label><input id="f_id" inputmode="numeric" autocomplete="off">
   <label>H. District</label><input id="f_di" list="dl_di" autocomplete="off">
@@ -138,9 +141,11 @@ function sorted(){
   return rows.slice().sort(function(a,b){
     return (all.indexOf(a.mc)-all.indexOf(b.mc))||((so[a.sh]||9)-(so[b.sh]||9))||(rank(a)-rank(b))||String(a.nm).localeCompare(b.nm)});
 }
+function isShort(r){return !r.nm&&/short\s*$/i.test(r.de||'')}
+function ttl(r){return r.nm||(isShort(r)?r.de:'(no name)')}
 function rank(r){return /^(A|J)/i.test(r.de||'')?1:0}
 function opsOf(m){return sorted().filter(function(r){return r.mc===m})}
-function sub(r){return [r.sh&&'Shift '+r.sh,r.de,r.id&&'ID '+r.id,r.di,r.tl].filter(Boolean).join(' · ')}
+function sub(r){if(isShort(r))return r.sh?'Shift '+r.sh:'';return [r.sh&&'Shift '+r.sh,r.de,r.id&&'ID '+r.id,r.di,r.tl].filter(Boolean).join(' · ')}
 
 function render(){
   for(var i=1;i<=4;i++)$('t'+i).className=tab==i?'on':'';
@@ -151,21 +156,21 @@ function render(){
   if(tab<4){
     var h='',staffed=0;
     L[tab].forEach(function(m){
-      var o=opsOf(m),ns=o.filter(function(r){return 'ABC'.indexOf(r.sh)<0||!r.sh}).length,n=slots(m);
-      if(o.length)staffed++;
-      h+='<div class="m'+(o.length?'':' idle')+'" data-m="'+esc(m)+'"><div class="top"><span class="no'+(m.length>6?' l':'')+'">'+esc(m)+'</span>'+(o.length?'<span class="cnt">'+o.length+'</span>':'')+'</div>'
+      var o=opsOf(m),real=o.filter(function(r){return !isShort(r)}),ns=o.filter(function(r){return 'ABC'.indexOf(r.sh)<0||!r.sh}).length,n=slots(m);
+      if(real.length)staffed++;
+      h+='<div class="m'+(o.length?'':' idle')+'" data-m="'+esc(m)+'"><div class="top"><span class="no'+(m.length>6?' l':'')+'">'+esc(m)+'</span>'+(real.length?'<span class="cnt">'+real.length+'</span>':'')+'</div>'
         +'<div class="sl'+(n>1?' s2':'')+'">'+['A','B','C'].map(function(sh){
-          var x=o.filter(function(r){return r.sh===sh}),t='';
-          for(var k=0;x.length&&k<n;k++)t+=x[k]?'<i>'+esc(x[k].nm||'•')+'</i>':'<i class="e">–</i>';
+          var x=o.filter(function(r){return r.sh===sh}),rl=x.filter(function(r){return !isShort(r)}),t='';
+          for(var k=0;x.length&&k<n;k++)t+=x[k]?(isShort(x[k])?'<i class="x">SHORT</i>':'<i>'+esc(x[k].nm||'•')+'</i>'):'<i class="e">–</i>';
           if(x.length>n)t+='<i>+'+(x.length-n)+' more</i>';
-          return '<div class="sb'+(x.length?' f':'')+'" data-sh="'+sh+'"><b>'+sh+'</b>'+t+'</div>'}).join('')+'</div>'
+          return '<div class="sb'+(rl.length?' f':(x.length?' w':''))+'" data-sh="'+sh+'"><b>'+sh+'</b>'+t+'</div>'}).join('')+'</div>'
         +(ns?'<div class="more">+'+ns+' no shift</div>':'')+'</div>';
     });
     $('grid').innerHTML=h;
-    $('stat').textContent=staffed+' of '+L[tab].length+' machines have operators · '+rows.length+' operators total';
+    $('stat').textContent=staffed+' of '+L[tab].length+' machines have operators · '+rows.filter(function(r){return !isShort(r)}).length+' operators total';
   } else {
     var q=$('q').value.trim().toLowerCase(),s=sorted().filter(function(r){return !q||[r.mc,r.sh,r.de,r.nm,r.id,r.di,r.tl].join(' ').toLowerCase().indexOf(q)>-1});
-    $('lst').innerHTML=s.map(function(r){return '<div class="lr" data-m="'+esc(r.mc)+'" data-u="'+esc(r.u)+'"><span class="mc">'+esc(r.mc)+'</span><div><b>'+esc(r.nm||'(no name)')+'</b>'+esc(sub(r))+'</div></div>'}).join('')||'<div class="more" style="margin-top:12px">Nothing found.</div>';
+    $('lst').innerHTML=s.map(function(r){return '<div class="lr" data-m="'+esc(r.mc)+'" data-u="'+esc(r.u)+'"><span class="mc">'+esc(r.mc)+'</span><div><b'+(isShort(r)?' style="color:var(--bad)"':'')+'>'+esc(ttl(r))+'</b>'+esc(sub(r))+'</div></div>'}).join('')||'<div class="more" style="margin-top:12px">Nothing found.</div>';
     $('stat').textContent=s.length+' of '+rows.length+' operators';
   }
   var d=$('dl_di'),u={};rows.forEach(function(r){if(r.di)u[r.di.toUpperCase()]=1});
@@ -191,7 +196,7 @@ function fill(r){
 }
 function showOps(){
   var o=opsOf(cur);
-  $('ops').innerHTML=o.map(function(r){return '<div class="op"><div><b>'+esc(r.nm||'(no name)')+'</b>'+esc(sub(r))+'</div><button data-u="'+esc(r.u)+'">Edit</button></div>'}).join('');
+  $('ops').innerHTML=o.map(function(r){return '<div class="op"><div><b'+(isShort(r)?' style="color:var(--bad)"':'')+'>'+esc(ttl(r))+'</b>'+esc(sub(r))+'</div><button data-u="'+esc(r.u)+'">Edit</button></div>'}).join('');
 }
 function lock(on){document.documentElement.classList[on?'add':'remove']('lock')}
 function openSheet(m,u,sh){
@@ -212,8 +217,16 @@ $('save').onclick=function(){
   if(busy)return;
   var p={mc:cur,uid:editU};F.forEach(function(k){p[k]=$('f_'+k).value.trim()});
   if(!F.some(function(k){return p[k]})){msg('Enter at least one detail.');return}
+  if(isShort(p)&&!p.sh){msg('Choose the shift for SHORT.');return}
   busy=true;msg('Saving…');api('save',p).then(function(j){done(j,'Saved ✓ – add next operator',p.sh)}).catch(fail);
 };
+function mkShort(as){
+  if($('f_nm').value&&!confirm('Replace this operator entry with SHORT?'))return;
+  $('f_de').value=as?'Asst. Operator. Short':'OPERATOR SHORT';
+  ['nm','id','di','tl'].forEach(function(k){$('f_'+k).value=''});
+  msg($('f_sh').value?'Marked SHORT – tap Save':'Choose the shift, then tap Save',true);
+}
+$('sh_op').onclick=function(){mkShort(0)};$('sh_as').onclick=function(){mkShort(1)};
 $('del').onclick=function(){
   if(busy||!editU||!confirm('Delete this operator?'))return;
   busy=true;msg('Deleting…');api('delete',{uid:editU}).then(function(j){done(j,'Deleted')}).catch(fail);
@@ -349,14 +362,14 @@ $('pdf').onclick=function(){
       var ln=doc.splitTextToSize(m,CW[0]-1),mid=y+rs.length*RH/2;
       ln.forEach(function(t,q){doc.text(t,XS[0]+CW[0]/2,mid+1+(q-(ln.length-1)/2)*2.8,{align:'center'})});
       rs.forEach(function(row,q){
-        var yy=y+q*RH,r=row.r,v=r?[row.sh,r.de,r.nm,r.id,r.di,r.tl]:[row.sh,'','','','',''];
+        var yy=y+q*RH,r=row.r,sk=row.s||(r&&isShort(r)?(rank(r)?'as':'op'):''),v=(r&&!sk)?[row.sh,r.de,r.nm,r.id,r.di,r.tl]:[row.sh,'','','','',''];
         doc.setFontSize(7.5);
         v.forEach(function(t,c){
           var x=XS[c+1],w=CW[c+1];
-          if(!r&&c===1){
-            if(row.s==='op'){doc.setFillColor(46,117,182);doc.rect(x,yy,w,RH,'FD');doc.setTextColor(255)}
+          if(sk&&c===1){
+            if(sk==='op'){doc.setFillColor(46,117,182);doc.rect(x,yy,w,RH,'FD');doc.setTextColor(255)}
             else{doc.setFillColor(189,215,238);doc.rect(x,yy,w,RH,'FD');doc.setTextColor(0)}
-            doc.setFont('helvetica','bold');t=row.s==='op'?'OPERATOR SHORT':'Asst. Operator. Short';
+            doc.setFont('helvetica','bold');t=sk==='op'?'OPERATOR SHORT':'Asst. Operator. Short';
           } else {doc.rect(x,yy,w,RH,'S');doc.setFont('helvetica','normal');doc.setTextColor(0)}
           if(t)doc.text(fit(t,w-2),x+w/2,yy+RH/2+1,{align:'center'});
         });
