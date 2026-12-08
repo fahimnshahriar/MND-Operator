@@ -117,7 +117,7 @@ U1=U1.map(String);U2=U2.map(String);
 /* machines of 750-1500 kg run 2 operators per shift (OP/SOP + assistant) */
 var BIG=['22','1','2','3','4','5','6','7','8','9','10','23','101','102','103'];
 function slots(m){return BIG.indexOf(m)>-1?2:1}
-var DES=['Operator','Asst. Operator','Junior Operator','Senior Operator'], F=['sh','de','nm','id','di','tl'];
+var DES=['OPERATOR','ASST. OPERATOR','JUNIOR OPERATOR','SENIOR OPERATOR'], F=['sh','de','nm','id','di','tl'];
 var rows=[], tab=1, cur=null, editU=null, busy=false, loaded=false;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -128,7 +128,11 @@ function api(action,extra){
           function(e){clearTimeout(t);throw new Error(e.name==='AbortError'?'Server took too long. Try again.':'Network error. Check internet.')})
     .then(function(j){if(!j.ok)throw new Error(j.error||'Error');return j});
 }
-function apply(j){rows=j.rows||[];loaded=true;$('banner').style.display='none';render()}
+var purged=false;
+function apply(j){
+  var all=j.rows||[];rows=all.filter(function(r){return r.de||r.nm||r.id||r.di||r.tl});
+  if(all.length>rows.length&&!purged){purged=true;api('purge').catch(function(){})}
+  loaded=true;$('banner').style.display='none';render()}
 
 /* machine order + names */
 function lists(){
@@ -216,7 +220,7 @@ function fail(e){busy=false;msg(e.message||'Failed. Try again.')}
 $('save').onclick=function(){
   if(busy)return;
   var p={mc:cur,uid:editU};F.forEach(function(k){p[k]=$('f_'+k).value.trim()});
-  if(!F.some(function(k){return p[k]})){msg('Enter at least one detail.');return}
+  if(!F.some(function(k){return k!=='sh'&&p[k]})){msg('Enter at least one detail (shift alone is not enough).');return}
   if(isShort(p)&&!p.sh){msg('Choose the shift for SHORT.');return}
   busy=true;msg('Saving…');api('save',p).then(function(j){done(j,'Saved ✓ – add next operator',p.sh)}).catch(fail);
 };
@@ -249,21 +253,34 @@ $('imp').onclick=function(){
   if(!window.XLSX){alert('Excel reader could not load (check internet).');return}
   $('file').click();
 };
+function normDes(v){
+  var d=String(v==null?'':v).trim().replace(/\s+/g,' ').toUpperCase();
+  if(!d)return '';
+  if(/SHORT$/.test(d))return /^(A|ASS|AST)/.test(d)?'Asst. Operator. Short':'OPERATOR SHORT';
+  if(/^(ASST|AST|ASSISTANT|AOP)/.test(d))return 'ASST. OPERATOR';
+  if(/^(JUNIOR|JR|JOP|J )/.test(d))return 'JUNIOR OPERATOR';
+  if(/^(OP|OPARATOR|OPERATOR)\.?$/.test(d))return 'OPERATOR';
+  return d;
+}
+function mapRows(list){
+  return list.map(function(o){
+    var r={};Object.keys(o).forEach(function(k){r[k.trim().toUpperCase()]=String(o[k]==null?'':o[k]).trim()});
+    var tl=(r['CONTACT']||'').replace(/\s+/g,'');if(/^1\d{9}$/.test(tl))tl='0'+tl; /* Excel dropped the leading 0 */
+    return {mc:normMC(r['M/C']),sh:(r['SHIFT']||'').toUpperCase(),de:normDes(r['DESIGNATION']),nm:(r['NAME']||'').replace(/\s+/g,' '),id:r['ID NUMBER'],di:(r['H.DISTRICT']||'').toUpperCase(),tl:tl};
+  }).filter(function(r){return r.mc&&(r.de||r.nm||r.id||r.di||r.tl)}); /* skip empty rows (machine + shift only) */
+}
 $('file').onchange=function(){
   var f=this.files[0];this.value='';if(!f)return;
   var rd=new FileReader();
   rd.onload=function(){
     try{
       var wb=XLSX.read(rd.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
-      var items=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false}).map(function(o){
-        var r={};Object.keys(o).forEach(function(k){r[k.trim().toUpperCase()]=String(o[k]).trim()});
-        var tl=(r['CONTACT']||'').replace(/\s+/g,'');if(/^1\d{9}$/.test(tl))tl='0'+tl; /* Excel dropped the leading 0 */
-        return {mc:normMC(r['M/C']),sh:(r['SHIFT']||'').toUpperCase(),de:(r['DESIGNATION']||'').toUpperCase(),nm:r['NAME'],id:r['ID NUMBER'],di:(r['H.DISTRICT']||'').toUpperCase(),tl:tl};
-      }).filter(function(r){return r.mc});
+      var items=mapRows(XLSX.utils.sheet_to_json(ws,{defval:'',raw:false}));
       if(!items.length){alert('No rows found. The first row must have the headers M/C, SHIFT, DESIGNATION, NAME, ID NUMBER, H.DISTRICT, CONTACT.');return}
-      if(!confirm('Import '+items.length+' rows? Duplicates are skipped.'))return;
+      if(!confirm('Import '+items.length+' rows from '+f.name+'?'))return;
+      var rep=confirm('Replace ALL current data with this file?\n\nOK = replace everything (export a backup first)\nCancel = only add rows that are new');
       $('stat').textContent='Importing…';
-      api('import',{items:items}).then(function(j){apply(j);alert(j.added+' operators added.')}).catch(function(e){alert(e.message)});
+      api('import',{items:items,replace:rep}).then(function(j){apply(j);alert(j.added+' operators '+(rep?'imported (all old data replaced).':'added (duplicates skipped).'))}).catch(function(e){render();alert(e.message)});
     }catch(e){alert('Could not read file: '+e.message)}
   };
   rd.readAsArrayBuffer(f);
@@ -346,10 +363,7 @@ $('pdf').onclick=function(){
       }
       head();
     }
-    var order=[],k;
-    for(k=1;k<=23;k++)order.push(String(k));
-    order.push('SEWING OPERATOR');
-    U2.forEach(function(m){order.push(m)});
+    var order=L[1].concat(L[2]);
     L[3].forEach(function(m){if(opsOf(m).length)order.push(m)});
     page(true);
     order.forEach(function(m){
