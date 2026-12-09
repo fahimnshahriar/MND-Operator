@@ -27,21 +27,7 @@ h1{font-size:19px;margin:0}
 .hb.f{background:var(--acc2);color:#fff}
 #banner{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:700;color:#fff;background:var(--bad);display:none}
 main{padding:12px 14px 40px;max-width:1100px;margin:auto}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{font-size:12px;color:var(--mut)}.kpi.w b{color:var(--or)}
 input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-#q{margin-bottom:12px;background:var(--card)}
-.ut{display:flex;justify-content:space-between;align-items:center;background:var(--acc);color:#fff;border-radius:10px 10px 0 0;padding:8px 12px;margin-top:14px}
-.ut span{font-size:13px;opacity:.9}
-table.sm{width:100%;border-collapse:collapse;background:var(--card);table-layout:fixed}
-.sm th,.sm td{border:1px solid var(--line);padding:4px 5px;vertical-align:top;font-size:13px;line-height:1.25}
-.sm thead th{background:var(--acc);color:#fff;font-size:13px;text-align:center;position:sticky;top:0}
-.sm thead th:first-child{width:64px}
-.sm tbody tr{cursor:pointer}.sm tbody tr:active{background:var(--idle)}
-.sm th.mc{font-size:16px;text-align:center;vertical-align:middle;background:var(--idle)}.sm th.mc.l{font-size:11px;word-break:break-word}
-.n{padding:1px 0;word-break:break-word}.v{background:var(--or);color:#fff;font-weight:800;font-size:11px;border-radius:4px;padding:0 5px;display:inline-block}
-.ns{font-size:12px;color:var(--mut)}
 .note{font-size:13px;color:var(--mut);margin-top:14px}.note button{margin-left:6px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tabs button{flex:1;padding:11px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;font-weight:700}
@@ -73,22 +59,51 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
 .row button{flex:1;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:700}
 .row .save{background:var(--acc2);color:#fff;border-color:var(--acc2);flex:2}.row .del{color:var(--bad)}
 .err{font-size:13px;min-height:18px;margin-top:6px;color:var(--bad)}.err.ok{color:var(--ok)}
+
+:root{--hd:#13439a;--mcbg:#cfe0f5}
+header{background:var(--hd);color:#fff;border-bottom:0;padding:0;z-index:30}
+header .bar{padding:10px 14px}
+header .hb{background:transparent;color:#fff;border-color:#fff}header .hb.f{background:#fff;color:var(--hd)}
+.ttl{display:flex;align-items:center;gap:10px}.ttl .ic{font-size:28px;line-height:1}
+#sub{font-size:12px;opacity:.9}#sub .so{color:#ffb066;font-weight:800}
+#srch{padding:0 14px 10px}#srch input{background:#fff;color:#14202b}
+#banner{margin:0 14px 8px}
+main{padding:0 0 84px;max-width:1100px}
+#pgE{padding:12px 14px}
+table.sm{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:var(--card)}
+.sm th,.sm td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 3px;font-size:11px;line-height:1.25;overflow-wrap:break-word;vertical-align:middle}
+.sm th:last-child,.sm td:last-child{border-right:0}
+.sm thead th{position:sticky;top:var(--hh,60px);z-index:10;background:var(--hd);color:#fff;font-size:10.5px;text-align:center;padding:8px 1px;border-right:1px solid rgba(255,255,255,.35)}
+.sm .mc{background:var(--mcbg);color:#14202b;font-size:15px;font-weight:800;text-align:center}.sm .mc.l{font-size:10px}
+.sm .sh{font-weight:800;text-align:center;font-size:12.5px}
+.sm .c{text-align:center}.sm .tl{color:#0b5ed7;font-weight:600;cursor:pointer}
+.sm tr.mf>th,.sm tr.mf>td{border-top:2px solid var(--hd)}
+.sm tr.vc td{background:#ffa84a;color:#14202b;font-weight:600}
+.sm tr.ut td{background:#0b2a66;color:#fff;font-size:13px;padding:7px 10px;border:0}.sm tr.ut span{float:right;font-size:12px;opacity:.9}
+.sm col.c1{width:8%}.sm col.c2{width:8%}.sm col.c3{width:15.5%}.sm col.c4{width:18.5%}.sm col.c5{width:11%}.sm col.c6{width:16%}.sm col.c7{width:23%}
+@media(min-width:700px){.sm th,.sm td{font-size:14px;padding:7px 8px}.sm thead th{font-size:14px}}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+#nav button{flex:1;background:none;border:0;padding:8px 2px 7px;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
+#nav button i{font-style:normal;font-size:21px;line-height:1.1}#nav button.on{color:var(--acc2);font-weight:700}
+#setov,#callov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:40;touch-action:none}
+#setov.show,#callov.show{display:flex}
+.menu button{display:block;width:100%;text-align:left;padding:14px 12px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
+.callbox{text-align:center}.callbox .who{font-size:18px;font-weight:800}.callbox .no2{font-size:24px;font-weight:800;margin:6px 0 2px;letter-spacing:.5px}
+a.callbtn{display:block;text-align:center;text-decoration:none;background:var(--ok);color:#fff;padding:14px;border-radius:12px;font-size:18px;font-weight:800;margin-top:14px}
 </style>
 </head>
 <body>
-<header>
-  <div class="bar" id="hS"><h1>Operator Summary</h1><div class="acts">
-    <button class="hb f" id="goE">Edit</button><button class="hb" id="exp">Excel</button><button class="hb" id="pdf">PDF</button><button class="hb" id="imp">Import</button><button class="hb" id="cfg" title="Script link">⚙</button>
-  </div></div>
+<header id="top">
+  <div class="bar" id="hS"><div class="ttl"><span class="ic">👥</span><div><h1>Operators Information</h1><div id="sub"></div></div></div></div>
   <div class="bar" id="hE" style="display:none"><h1>Edit operators</h1><div class="acts"><button class="hb f" id="goS">← Summary</button></div></div>
+  <div id="srch" style="display:none"><input id="q" placeholder="Search machine, name, ID, district, contact…" autocomplete="off"></div>
   <div id="banner"></div>
 </header>
 <main>
   <section id="pgS">
-    <div class="kpis"><div class="kpi"><b id="k1">–</b><span>Operators</span></div><div class="kpi w"><b id="k2">–</b><span>Short (vacant)</span></div><div class="kpi"><b id="k3">–</b><span>Machines</span></div></div>
-    <input id="q" placeholder="Search machine, name, ID, district, contact…" autocomplete="off">
-    <div id="sum"></div>
-    <div class="note" id="hid"></div>
+    <table class="sm"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
+    <thead><tr><th>M/C</th><th>Shift</th><th>Designation</th><th>Name</th><th>ID Number</th><th>H.District</th><th>Contact</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="note" id="hid" style="padding:0 14px"></div>
   </section>
   <section id="pgE" style="display:none">
     <div class="tabs"><button id="u1">Unit 1</button><button id="u2">Unit 2</button></div>
@@ -98,8 +113,6 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
 
 <div id="ov"><div class="sheet">
   <h2 id="mt"></h2>
-  <div id="vw"></div>
-  <div class="row" id="vrow"><button id="vclose">Close</button><button class="save" id="vedit">Edit</button></div>
   <div id="ed">
     <div id="ops"></div>
     <h3 id="ft">Add operator</h3>
@@ -123,6 +136,12 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weigh
   <div class="err" id="cfgerr"></div>
   <div class="row"><button id="cfgx">Cancel</button><button class="save" id="cfgsave">Save</button></div>
 </div></div>
+<nav id="nav"><button id="nH" class="on"><i>🏠</i>Home</button><button id="nQ"><i>🔍</i>Search</button><button id="nE"><i>✏️</i>Edit</button><button id="nS"><i>⚙️</i>Settings</button></nav>
+<div id="setov"><div class="sheet" style="border-radius:16px"><h2>Settings</h2><div class="menu">
+  <button id="exp">⬇️  Export Excel</button><button id="pdf">📄  Export PDF</button><button id="imp">⬆️  Import Excel</button><button id="cfg">🔗  Script link</button></div>
+  <div class="row"><button id="setx">Close</button></div></div></div>
+<div id="callov"><div class="sheet callbox" style="border-radius:16px"><div class="who" id="callnm"></div><div class="no2" id="callno"></div>
+  <a class="callbtn" id="callgo" href="#">📞  Call</a><div class="row"><button id="callx">Cancel</button></div></div></div>
 <input type="file" id="file" accept=".xlsx" style="display:none">
 
 <script>
@@ -184,43 +203,69 @@ function go(p,u){
 }
 function route(){var h=location.hash;if(/^#edit/.test(h)){page='E';unit=h==='#edit2'?2:1}else page='S';render()}
 window.addEventListener('popstate',route);
-$('goE').onclick=function(){go('E',unit)};$('goS').onclick=function(){go('S')};
+$('goS').onclick=function(){go('S')};
 $('u1').onclick=function(){go('E',1)};$('u2').onclick=function(){go('E',2)};
 $('q').oninput=renderS;
 
 function render(){
   $('pgS').style.display=page==='S'?'block':'none';$('pgE').style.display=page==='E'?'block':'none';
-  $('hS').style.display=page==='S'?'flex':'none';$('hE').style.display=page==='E'?'flex':'none';
+  $('hS').style.display=page==='S'?'flex':'none';$('hE').style.display=page==='E'?'flex':'none';$('nav').style.display=page==='S'?'flex':'none';if(page==='E')$('srch').style.display='none';
+  $('nQ').className=$('srch').style.display==='block'?'on':'';$('nH').className=$('srch').style.display==='block'?'':'on';
   var dl=$('dl_di'),u={};rows.forEach(function(r){if(r.di)u[r.di.toUpperCase()]=1});
   dl.innerHTML=Object.keys(u).sort().map(function(x){return '<option value="'+esc(x)+'">'}).join('');
   $('dl_de').innerHTML=DES.map(function(x){return '<option value="'+x+'">'}).join('');
   if(page==='S')renderS();else renderE();
+  setHH();
 }
 
-/* Summary */
-function lineHtml(e){return e.vac?'<div class="n"><span class="v">SHORT</span></div>':'<div class="n">'+esc(e.nm||'•')+'</div>'}
+/* Summary: one scrolling table (like the mockup) */
+function tc(s){s=String(s==null?'':s);if(/^X{2,}$/i.test(s))return s.toUpperCase();return s.toLowerCase().replace(/(^|[\s.\-'(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+function dial(t){var d=String(t).replace(/[^\d+]/g,'');if(/^1\d{9}$/.test(d))d='0'+d;return d}
 function matches(m,q){return m.toLowerCase().indexOf(q)>-1||opsOf(m).some(function(r){return [r.nm,r.id,r.di,r.tl,r.de].join(' ').toLowerCase().indexOf(q)>-1})}
-function unitHtml(title,list,q,tot){
-  var ops=0,vac=0,body='';
-  list.forEach(function(m){
-    var g=groupsOf(m),rest=g.filter(function(x){return !x.sh})[0];
-    g.forEach(function(x){x.rows.forEach(function(e){if(e.vac)vac++;else ops++})});
-    if(q&&!matches(m,q))return;
-    body+='<tr data-m="'+esc(m)+'"><th class="mc'+(m.length>5?' l':'')+'">'+esc(m)+'</th>'+['A','B','C'].map(function(sh){
-      var x=g.filter(function(z){return z.sh===sh})[0];return '<td>'+x.rows.map(lineHtml).join('')+'</td>'}).join('')+'</tr>';
-    if(rest)body+='<tr data-m="'+esc(m)+'"><td class="ns" colspan="4">'+esc(m)+' – no shift: '+esc(rest.rows.map(function(e){return e.nm||e.de}).join(', '))+'</td></tr>';
-  });
-  tot.ops+=ops;tot.vac+=vac;tot.m+=list.length;
-  return '<div class="ut"><b>'+title+'</b><span>'+ops+' operators · '+vac+' short</span></div><table class="sm"><thead><tr><th>M/C</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>'+(body||'<tr><td colspan="4" class="ns">Nothing found.</td></tr>')+'</tbody></table>';
-}
 function renderS(){
-  var q=$('q').value.trim().toLowerCase(),tot={ops:0,vac:0,m:0};
-  $('sum').innerHTML=unitHtml('UNIT 1',U1,q,tot)+unitHtml('UNIT 2',U2,q,tot);
-  $('k1').textContent=tot.ops;$('k2').textContent=tot.vac;$('k3').textContent=tot.m;
-  $('hid').innerHTML=hidden?hidden+' old entries for machines that are not in Unit 1 / Unit 2 are hidden. <button class="hb" id="rmh">Remove them</button>':'';
+  var q=$('q').value.trim().toLowerCase(),h='',tot={ops:0,vac:0};
+  [['UNIT 1',U1],['UNIT 2',U2]].forEach(function(u){
+    var body='',ops=0,vac=0;
+    u[1].forEach(function(m){
+      var g=groupsOf(m),n=0;
+      g.forEach(function(x){x.rows.forEach(function(e){n++;if(e.vac)vac++;else ops++})});
+      if(q&&!matches(m,q))return;
+      var first=true;
+      g.forEach(function(x){x.rows.forEach(function(e,k){
+        body+='<tr'+(first?' class="mf'+(e.vac?' vc':'')+'"':(e.vac?' class="vc"':''))+'>'
+          +(first?'<th class="mc'+(m.length>5?' l':'')+'" rowspan="'+n+'">'+esc(m)+'</th>':'')
+          +(k===0?'<td class="sh" rowspan="'+x.rows.length+'">'+esc(x.sh)+'</td>':'')
+          +(e.vac?'<td></td><td>XXXX</td><td></td><td>XXXX</td><td></td>'
+            :'<td>'+esc(tc(e.de))+'</td><td>'+esc(tc(e.nm))+'</td><td class="c">'+esc(e.id)+'</td><td>'+esc(tc(e.di))+'</td><td class="c'+(/\d{7,}/.test(e.tl)?' tl':'')+'" data-t="'+esc(e.tl)+'" data-n="'+esc(e.nm)+'">'+esc(e.tl)+'</td>')
+          +'</tr>';
+        first=false;
+      })});
+    });
+    tot.ops+=ops;tot.vac+=vac;
+    if(body)h+='<tr class="ut"><td colspan="7"><b>'+u[0]+'</b><span>'+ops+' operators · '+vac+' short</span></td></tr>'+body;
+  });
+  $('tb').innerHTML=h||'<tr><td colspan="7" class="c" style="padding:20px">Nothing found.</td></tr>';
+  $('sub').innerHTML=tot.ops+' operators · <span class="so">'+tot.vac+' short</span>';
+  $('hid').innerHTML=hidden?'<br>'+hidden+' old entries for machines that are not in Unit 1 / Unit 2 are hidden. <button class="hb" id="rmh" style="color:var(--acc2);border-color:var(--acc2)">Remove them</button>':'';
   if(hidden)$('rmh').onclick=removeHidden;
 }
-$('sum').onclick=function(e){var t=e.target.closest('tr');if(t&&t.dataset.m)openView(t.dataset.m)};
+$('tb').onclick=function(e){var c=e.target.closest('td.tl');if(c&&c.dataset.t)openCall(c.dataset.t,c.dataset.n)};
+function openCall(t,n){
+  $('callnm').textContent=tc(n)||'Operator';$('callno').textContent=dial(t);$('callgo').href='tel:'+dial(t);
+  $('callov').classList.add('show');lock(true);
+}
+function closeCall(){$('callov').classList.remove('show');lock(false)}
+$('callx').onclick=closeCall;$('callov').onclick=function(e){if(e.target===$('callov'))closeCall()};
+/* bottom navigation */
+function setHH(){document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px')}
+window.addEventListener('resize',setHH);
+$('nH').onclick=function(){$('srch').style.display='none';$('q').value='';render();window.scrollTo(0,0)};
+$('nQ').onclick=function(){var s=$('srch');s.style.display=s.style.display==='none'?'block':'none';render();if(s.style.display==='block')$('q').focus()};
+$('nE').onclick=function(){go('E',unit)};
+$('nS').onclick=function(){$('setov').classList.add('show');lock(true)};
+function closeSet(){$('setov').classList.remove('show');if(!$('cfgov').classList.contains('show'))lock(false)}
+$('setx').onclick=closeSet;$('setov').onclick=function(e){if(e.target===$('setov')||e.target.closest('.menu button'))closeSet()};
+
 function removeHidden(){
   if(!confirm('Delete the '+hidden+' hidden entries? This cannot be undone.'))return;
   var items=rows.map(function(r){return {mc:r.mc,sh:r.sh,de:r.de,nm:r.nm,id:r.id,di:r.di,tl:r.tl}});
@@ -247,20 +292,6 @@ $('grid').onclick=function(e){var b=e.target.closest('.m');if(!b)return;var sb=e
 
 /* ---------- popup: view / edit ---------- */
 function lock(on){document.documentElement.classList[on?'add':'remove']('lock')}
-function viewHtml(m){
-  return groupsOf(m).map(function(g){
-    return '<h3>Shift '+(g.sh||'–')+'</h3>'+g.rows.map(function(e){
-      if(e.vac)return '<div class="op vv"><div><b>'+esc(e.de)+'</b>SHORT</div></div>';
-      var tl=e.tl?'<br><a href="tel:'+esc(e.tl.replace(/[^\d+]/g,''))+'">'+esc(e.tl)+'</a>':'';
-      return '<div class="op"><div><b>'+esc(e.nm||'(no name)')+'</b>'+esc([e.de,e.id&&'ID '+e.id,e.di].filter(Boolean).join(' · '))+tl+'</div></div>'}).join('')}).join('');
-}
-function openView(m){
-  cur=m;$('mt').textContent='Machine '+m;$('vw').innerHTML=viewHtml(m);
-  $('vw').style.display='block';$('vrow').style.display='flex';$('ed').style.display='none';
-  $('ov').classList.add('show');lock(true);$('ov').firstChild.scrollTop=0;
-}
-$('vclose').onclick=closeSheet;
-$('vedit').onclick=function(){var m=cur;closeSheet();go('E',U2.indexOf(m)>-1?2:1);openSheet(m)};
 function fill(r){
   r=r||{};editU=r.u||null;
   F.forEach(function(k){$('f_'+k).value=r[k]||''});
@@ -274,7 +305,7 @@ function openSheet(m,u,sh){
   var r=u?rows.filter(function(x){return x.u===u})[0]:null;
   if(!r&&sh)r={sh:sh}; /* always a blank form; editing is only via the Edit button */
   fill(r);$('err').textContent='';$('err').className='err';
-  $('vw').style.display='none';$('vrow').style.display='none';$('ed').style.display='block';
+  
   $('ov').classList.add('show');lock(true);$('ov').firstChild.scrollTop=0;
 }
 $('ops').onclick=function(e){var b=e.target.closest('button');if(!b)return;fill(rows.filter(function(r){return r.u===b.dataset.u})[0]);$('err').textContent=''};
@@ -409,7 +440,7 @@ function saveBlob(blob,name){
   try{var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
   var old=$('dlbar');if(old)old.remove();
   var bar=document.createElement('div');bar.id='dlbar';
-  bar.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px;display:flex;gap:8px;align-items:center';
+  bar.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:14px;display:flex;gap:8px;align-items:center';
   bar.innerHTML='<span style="flex:1">'+esc(name)+'<br><span style="font-size:12px;color:var(--mut)">Not downloaded? Tap Share / Open.</span></span><button class="hb f" id="dlgo">Share / Open</button><button class="hb" id="dlx">×</button>';
   document.body.appendChild(bar);
   $('dlx').onclick=function(){bar.remove()};
@@ -455,7 +486,7 @@ function buildXlsx(bl){
         var L=S({h:'left',fill:fill,bd:bd,top:top}),C=S({h:'center',fill:fill,bd:bd,top:top}),N=S({h:'center',fill:fill,bd:bd,top:top,nf:1});
         var idv=/^[1-9]\d{0,14}$/.test(e.id)?Number(e.id):e.id;
         out.push('<row r="'+r+'" ht="21" customHeight="1">'
-          +c(0,r,r===start?(/^\d+$/.test(b.mc)?Number(b.mc):b.mc):'',S({b:1,h:'center',bd:'medium'}))
+          +c(0,r,r===start?b.mc:'',S({b:1,h:'center',bd:'medium'}))
           +c(1,r,q===0?g.sh:'',S({b:1,h:'center',bd:'thin',top:top}))
           +c(2,r,e.de,L)+c(3,r,e.nm,L)+c(4,r,idv,typeof idv==='number'?N:C)+c(5,r,e.di,L)+c(6,r,e.tl,C)+c(7,r,v?'':++sl,C)+'</row>');
         r++;
